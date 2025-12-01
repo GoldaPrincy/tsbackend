@@ -12,10 +12,10 @@ export interface IStudent extends Document {
 
 const studentSchema = new Schema<IStudent>(
   {
-    name: { type: String, required: true },
-    rollNo: { type: String, required: true, unique: true },
+    name: { type: String,index: true, required: true },
+    rollNo: { type: String, required: true, index:true,unique: true },
     className: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
+    email: { type: String, required: true, unique: true ,index: true},
     password: { type: String, required: true },
     imageUrl: { type: String },   
   },
@@ -28,5 +28,7 @@ studentSchema.pre("save", async function (next) {
   this.password = await bcrypt.hash(this.password, 10);
   next();
 });
+
+studentSchema.index({ email: 1, rollNo: 1 ,name: 1});
 
 export default mongoose.model<IStudent>("Student", studentSchema);
